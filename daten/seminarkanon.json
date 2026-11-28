@@ -2,6 +2,7 @@
   "meta": {
     "source": "seminarkanon_normalized_plus_wikidata_2026-11-10.txt",
     "created": "2026-11-10",
+    "modified": "2026-11-28",
     "max_works_per_ballot": 10,
     "pseudonymization": "HMAC-SHA256 (geheimer Schlüssel) → Silben-Pseudonym",
     "ballot_count": 40,
@@ -9,8 +10,22 @@
       "Q8337": "Harry Potter",
       "Q11679": "The Hunger Games",
       "Q15228": "The Lord of the Rings",
+      "Q129240": "His Dark Materials",
+      "Q213167": "Percy Jackson",
+      "Q221369": "Chobits",
       "Q464928": "À la recherche du temps perdu",
-      "Q22981812": "Neapolitanische Saga"
+      "Q1977621": "Neon Genesis Evangelion",
+      "Q18107449": "The Giver Quartet",
+      "Q22981812": "Neapolitanische Saga",
+      "Q30942824": "86 – Eighty-Six",
+      "Q48751907": "Die Tagebücher der Apothekerin",
+      "Q65235036": "My Dress-Up Darling",
+      "Q67932442": "Grandmaster of Demonic Cultivation",
+      "Q86740055": "The Angel Next Door Spoils Me Rotten",
+      "Q107197531": "A Sign of Affection",
+      "Q109512122": "My Love Story with Yamada-kun at Lv999",
+      "Q109512255": "Meine ganz besondere Hochzeit",
+      "Q117005561": "Kaoru und Rin"
     }
   },
   "ballots": [
@@ -499,7 +514,11 @@
           ],
           "title": "Percy Jackson",
           "wikidata": "Q213167",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Percy Jackson",
+            "wikidata": "Q213167",
+            "relation": "whole"
+          },
           "raw": "8. Rick Riordan: Percy Jackson | Q212727 | Q213167"
         },
         {
@@ -684,7 +703,11 @@
           ],
           "title": "The Giver Quartet",
           "wikidata": "Q18107449",
-          "work_complex": null,
+          "work_complex": {
+            "label": "The Giver Quartet",
+            "wikidata": "Q18107449",
+            "relation": "whole"
+          },
           "raw": "9. Lois Lowry: The Giver Quartet | Q238124 | Q18107449"
         },
         {
@@ -1613,9 +1636,9 @@
             }
           ],
           "title": "Glücklich die Glücklichen",
-          "wikidata": "Q134884901",
+          "wikidata": "Q131148928",
           "work_complex": null,
-          "raw": "3. Yasmina Reza: Glücklich die Glücklichen | Q297794 | Q134884901"
+          "raw": "3. Yasmina Reza: Glücklich die Glücklichen | Q297794 | Q131148928"
         },
         {
           "rank": 4,
@@ -3504,7 +3527,11 @@
           ],
           "title": "The Amber Spyglass",
           "wikidata": "Q129929",
-          "work_complex": null,
+          "work_complex": {
+            "label": "His Dark Materials",
+            "wikidata": "Q129240",
+            "relation": "part"
+          },
           "raw": "4. [Philip Pullman:] The Amber Spyglass | Q190220 | Q129929"
         },
         {
@@ -4215,7 +4242,11 @@
           ],
           "title": "86 – Eighty-Six",
           "wikidata": "Q30942824",
-          "work_complex": null,
+          "work_complex": {
+            "label": "86 – Eighty-Six",
+            "wikidata": "Q30942824",
+            "relation": "whole"
+          },
           "raw": "1. [Asato Asato:] 86 – Eighty-Six | Q54854512 | Q30942824"
         },
         {
@@ -4231,7 +4262,11 @@
           ],
           "title": "Meine ganz besondere Hochzeit",
           "wikidata": "Q109512255",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Meine ganz besondere Hochzeit",
+            "wikidata": "Q109512255",
+            "relation": "whole"
+          },
           "raw": "2. [Akumi Agitogi:] Meine ganz besondere Hochzeit | Q112207726 | Q109512255"
         },
         {
@@ -4247,7 +4282,11 @@
           ],
           "title": "Die Tagebücher der Apothekerin",
           "wikidata": "Q48751907",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Die Tagebücher der Apothekerin",
+            "wikidata": "Q48751907",
+            "relation": "whole"
+          },
           "raw": "3. [Natsu Hyūga:] Die Tagebücher der Apothekerin | Q97819119 | Q48751907"
         },
         {
@@ -4263,7 +4302,11 @@
           ],
           "title": "The Angel Next Door Spoils Me Rotten",
           "wikidata": "Q86740055",
-          "work_complex": null,
+          "work_complex": {
+            "label": "The Angel Next Door Spoils Me Rotten",
+            "wikidata": "Q86740055",
+            "relation": "whole"
+          },
           "raw": "4. [Saekisan:] The Angel Next Door Spoils Me Rotten | Q110788399 | Q86740055"
         },
         {
@@ -4279,7 +4322,11 @@
           ],
           "title": "My Love Story with Yamada-kun at Lv999",
           "wikidata": "Q109512122",
-          "work_complex": null,
+          "work_complex": {
+            "label": "My Love Story with Yamada-kun at Lv999",
+            "wikidata": "Q109512122",
+            "relation": "whole"
+          },
           "raw": "5. [Mashiro:] My Love Story with Yamada-kun at Lv999 | – | Q109512122"
         },
         {
@@ -4295,7 +4342,11 @@
           ],
           "title": "A Sign of Affection",
           "wikidata": "Q107197531",
-          "work_complex": null,
+          "work_complex": {
+            "label": "A Sign of Affection",
+            "wikidata": "Q107197531",
+            "relation": "whole"
+          },
           "raw": "6. [suu Morishita:] A Sign of Affection | Q24886669 | Q107197531"
         },
         {
@@ -4311,7 +4362,11 @@
           ],
           "title": "My Dress-Up Darling",
           "wikidata": "Q65235036",
-          "work_complex": null,
+          "work_complex": {
+            "label": "My Dress-Up Darling",
+            "wikidata": "Q65235036",
+            "relation": "whole"
+          },
           "raw": "7. [Shinichi Fukuda:] My Dress-Up Darling | Q11594179 | Q65235036"
         },
         {
@@ -4327,7 +4382,11 @@
           ],
           "title": "Chobits",
           "wikidata": "Q221369",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Chobits",
+            "wikidata": "Q221369",
+            "relation": "whole"
+          },
           "raw": "8. [CLAMP:] Chobits | Q334471 | Q221369"
         },
         {
@@ -4343,7 +4402,11 @@
           ],
           "title": "Neon Genesis Evangelion",
           "wikidata": "Q1977621",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Neon Genesis Evangelion",
+            "wikidata": "Q1977621",
+            "relation": "whole"
+          },
           "raw": "9. [Yoshiyuki Sadamoto:] Neon Genesis Evangelion | Q282121 | Q1977621"
         },
         {
@@ -4359,7 +4422,11 @@
           ],
           "title": "Kaoru und Rin",
           "wikidata": "Q117005561",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Kaoru und Rin",
+            "wikidata": "Q117005561",
+            "relation": "whole"
+          },
           "raw": "10. [Saka Mikami:] Kaoru und Rin | Q118152105 | Q117005561"
         }
       ],
@@ -4496,7 +4563,11 @@
           ],
           "title": "Northern Lights",
           "wikidata": "Q169976",
-          "work_complex": null,
+          "work_complex": {
+            "label": "His Dark Materials",
+            "wikidata": "Q129240",
+            "relation": "part"
+          },
           "raw": "8. Philip Pullman: Northern Lights | Q190220 | Q169976"
         },
         {
@@ -6826,7 +6897,11 @@
           ],
           "title": "Grandmaster of Demonic Cultivation",
           "wikidata": "Q67932442",
-          "work_complex": null,
+          "work_complex": {
+            "label": "Grandmaster of Demonic Cultivation",
+            "wikidata": "Q67932442",
+            "relation": "whole"
+          },
           "raw": "3. [Mo Xiang Tong Xiu:] Grandmaster of Demonic Cultivation | Q84921208 | Q67932442"
         },
         {

@@ -207,7 +207,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
   <main id="main"><p class="explain">Daten werden geladen …</p></main>
 
   <footer>
-    <div>Credits: <a href="https://orcid.org/0000-0003-2419-6629" target="_blank" rel="noopener">Frank Fischer</a> (Idee, Website, Auswertung), <a href="https://orcid.org/0009-0002-9499-3981" target="_blank" rel="noopener">Ashley Lau</a> (Anreicherung der Daten, Auswertung)</div>
+    <div>Credits: <a href="https://orcid.org/0000-0003-2419-6629" target="_blank" rel="noopener">Frank Fischer</a> (Idee, Website, Auswertung), <a href="https://orcid.org/0009-0002-9499-3981" target="_blank" rel="noopener">Ashley Lau</a> (Anreicherung der Daten, Auswertung). Die Anreicherung erfolgte mit <a href="https://openrefine.org/" target="_blank" rel="noopener">OpenRefine</a> 3.10.0, die Website wurde mit Unterstützung von <a href="https://www.anthropic.com/claude" target="_blank" rel="noopener">Claude</a> Opus 5.5 erstellt.</div>
     <div>Normdaten: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>. Namen der Abstimmenden sind pseudonymisiert. Datenstand: <span id="data-date"></span></div>
   </footer>
 </div>
@@ -223,8 +223,9 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const SITE = 'https://lehkost.github.io/seminarkanon-2026-2027/';
-  const DATA_JSON = 'seminarkanon.json';
-  const DATA_GRAPHML = 'seminarkanon.graphml';
+  const DATA_JSON = 'daten/seminarkanon.json';
+  const DATA_TSV = 'daten/seminarkanon.tsv';
+  const DATA_GRAPHML = 'daten/seminarkanon.graphml';
   const GEPHI_LITE = 'https://gephi.org/gephi-lite/?file=' + SITE + DATA_GRAPHML;
   const ballotAnchor = id => 'stimmzettel_' + String(id).padStart(2, '0');
   const wd = q => q ? `http://www.wikidata.org/entity/${q}` : null;
@@ -292,7 +293,16 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
       };
     });
 
-    return { data, entries, works: { single: workGroups(false), agg: workGroups(true) }, authors };
+    // Werkkomplexe, in denen tatsächlich mehrere Werke zusammengefasst werden (für den Erläuterungstext)
+    const merged = new Map();
+    for (const e of entries) if (e.work_complex) {
+      const k = e.work_complex.label;
+      if (!merged.has(k)) merged.set(k, new Set());
+      merged.get(k).add(e.wikidata || e.title);
+    }
+    const mergedComplexes = [...merged].filter(([, s]) => s.size > 1).map(([k]) => k);
+
+    return { data, entries, works: { single: workGroups(false), agg: workGroups(true) }, authors, mergedComplexes };
   }
 
   function ranked(list, metric) {
@@ -347,7 +357,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
       ? 'Gewichtet: Platz 1 erhält 10 Punkte, Platz 10 einen Punkt. Bei Punktgleichheit entscheidet die Zahl der Nennungen über die Reihenfolge, der Rangplatz wird geteilt.'
       : 'Ungewichtet: gezählt wird, wie oft ein Werk unter den ersten zehn Plätzen genannt wurde.';
     const ex2 = state.workMode === 'agg'
-      ? ' Werkkomplexe sind zusammengefasst: Nennungen der ganzen Reihe und einzelner Bände (Harry Potter, The Hunger Games, The Lord of the Rings, À la recherche du temps perdu, Neapolitanische Saga) zählen gemeinsam.'
+      ? ' Werkkomplexe sind zusammengefasst: Nennungen der ganzen Reihe und einzelner Bände (' + D.mergedComplexes.map(esc).join(', ') + ') zählen gemeinsam.'
       : ' Jedes Werk zählt einzeln nach seiner Wikidata-ID; verschiedene Schreibungen und Übersetzungen desselben Werks sind zusammengeführt.';
     return `<div class="controls">
         <span><span class="ctl-label">Wertung</span>${seg('workMetric', state.workMetric, [['points', 'Punkte'], ['count', 'Nennungen']])}</span>
@@ -393,21 +403,30 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
   function viewDownloads() {
     const voters = D.data.ballots.length, works = D.works.agg.length, edges = D.entries.length;
     return `<div class="dl">
-        <h2>Abstimmungsdaten in den Formaten JSON und GraphML</h2>
+        <h2>Daten und Analysewerkzeuge</h2>
         <div class="dl-item">
           <span class="name">seminarkanon.json</span>
           <span class="desc">Alle ${voters} Stimmzettel mit Rängen, pseudonymisierten Namen und Wikidata-IDs für Werke und Autor*innen. Grundlage aller Ranglisten auf dieser Seite.</span>
           <a class="btn" href="${DATA_JSON}" download>JSON herunterladen</a>
         </div>
         <div class="dl-item">
+          <span class="name">seminarkanon.tsv</span>
+          <span class="desc">Ergänzung zur JSON-Datei: eine Zeile pro genanntem Werk (auch jenseits von Platz 10), angereichert mit Metadaten aus Wikidata (Geschlecht der Autor*innen, Originalsprache, Erscheinungsjahr, Werkkomplex) sowie Popularitätswerten: Wikipedia-Sitelinks und QRank für Werk und Autor*in, Bewertungen, Durchschnittsnote und Rezensionen auf Goodreads, Mitglieder, Durchschnittsnote und Rezensionen auf LibraryThing, jeweils mit Abrufzeitpunkt.</span>
+          <a class="btn" href="${DATA_TSV}" download>TSV herunterladen</a>
+        </div>
+        <div class="dl-item">
           <span class="name">seminarkanon.graphml</span>
-          <span class="desc">Bipartites Netzwerk aus ${voters} Stimmzetteln und ${works} Werken mit ${edges} Kanten. Jede Kante steht für eine Nennung auf Platz 1–10 (Gewicht 1, ohne Punkte); die fünf Werkkomplexe sind zusammengefasst.</span>
+          <span class="desc">Bipartites Netzwerk aus ${voters} Stimmzetteln und ${works} Werken mit ${edges} Kanten. Jede Kante steht für eine Nennung auf Platz 1–10 (Gewicht 1, ohne Punkte); Werkkomplexe sind zusammengefasst. Die Werkknoten enthalten zusätzlich Originalsprache, frühestes Erscheinungsjahr und die Popularitätswerte aus der TSV-Datei (Stand: 28. November 2026).</span>
           <a class="btn" href="${DATA_GRAPHML}" download>GraphML herunterladen</a>
         </div>
         <div class="dl-item">
           <span class="name">Gephi Lite</span>
           <span class="desc">Das Netzwerk ohne Installation im Browser öffnen und analysieren.</span>
           <a class="btn alt" href="${GEPHI_LITE}" target="_blank" rel="noopener">GraphML direkt in Gephi Lite analysieren</a>
+        </div>
+        <div class="dl-item">
+          <span class="name">Jupyter Notebook</span>
+          <span class="desc">Der Datensatz kann mit Hilfe eines interaktiven Jupyter Notebooks analysiert werden (u. a. Übereinstimmungen zwischen Stimmzetteln, Originalsprachen, Erscheinungsjahre, Goodreads und LibraryThing im Vergleich, Geschlecht der Autor*innen, Wikipedia-Sitelinks und QRank, Vergleich mit den Guardian-Listen, Netzwerkanalyse). Es kann direkt in <a href="https://mybinder.org/v2/gh/lehkost/seminarkanon-2026-2027/main?urlpath=lab/tree/notebooks/seminarkanon-analysen.ipynb" target="_blank" rel="noopener">Binder</a> oder <a href="https://colab.research.google.com/github/lehkost/seminarkanon-2026-2027/blob/main/notebooks/seminarkanon-analysen.ipynb" target="_blank" rel="noopener">Colab</a> geöffnet oder <a href="https://github.com/lehkost/seminarkanon-2026-2027/blob/main/notebooks/seminarkanon-analysen.ipynb" target="_blank" rel="noopener">auf GitHub</a> angesehen werden.</span>
         </div>
       </div>`;
   }
@@ -471,7 +490,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
     applyTheme(next);
   });
 
-  fetch('seminarkanon.json')
+  fetch(DATA_JSON)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       D = prepare(data);
@@ -488,7 +507,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
       ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
       route();
     })
-    .catch(() => { main.innerHTML = '<p class="err">Die Datei seminarkanon.json konnte nicht geladen werden. Sie muss im selben Ordner wie diese Seite liegen.</p>'; });
+    .catch(() => { main.innerHTML = '<p class="err">Die Datei seminarkanon.json konnte nicht geladen werden. Sie muss im Ordner daten/ neben dieser Seite liegen.</p>'; });
 
   route();
 })();
