@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<!-- Seminarkanon 2026/2027: bipartites Netzwerk Stimmzettel – Werke. Popularitätswerte (Wikipedia-Sitelinks, QRank, Goodreads, LibraryThing) abgerufen am 2026-11-28. -->
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <!-- Seminarkanon 2026/2027: bipartites Netzwerk Stimmzettel – Werke. Popularitätswerte (Wikipedia-Sitelinks, QRank, Goodreads, LibraryThing) abgerufen am 2026-11-28. -->
   <key id="d18" for="edge" attr.name="weight" attr.type="long" />
   <key id="d17" for="node" attr.name="librarything_reviews" attr.type="long">
     <desc>LibraryThing: Anzahl der Rezensionen; abgerufen am 2026-11-28</desc>

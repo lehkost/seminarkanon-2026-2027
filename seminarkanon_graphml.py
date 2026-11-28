@@ -31,7 +31,7 @@ Anreicherung der Werkknoten aus der TSV (Zeile mit derselben Wikidata-ID):
     Sprache und frühestes Jahr aus den Einzelbänden übernommen; die
     Popularitätswerte bleiben leer, weil sie sich nicht sinnvoll addieren lassen.
   * Das Abrufdatum der Popularitätswerte steht als <desc> in den jeweiligen
-    <key>-Definitionen und als Kommentar am Dateianfang.
+    <key>-Definitionen und als Kommentar direkt nach dem öffnenden <graphml>-Tag.
 """
 
 import csv
@@ -184,7 +184,10 @@ def main():
                f"Popularitätswerte (Wikipedia-Sitelinks, QRank, Goodreads, LibraryThing) abgerufen am "
                f"{', '.join(pop_dates)}. -->")
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write("<?xml version='1.0' encoding='utf-8'?>\n" + comment + "\n" + xml + "\n")
+        # Kommentar erst nach dem öffnenden <graphml>-Tag: Gephi Lite erkennt GraphML nur,
+        # wenn <graphml in der ersten oder zweiten Zeile steht.
+        root, _, rest = xml.partition("\n")
+        f.write("<?xml version='1.0' encoding='utf-8'?>\n" + root + "\n  " + comment + "\n" + rest + "\n")
     voters = sum(1 for _, d in G.nodes(data=True) if d["type"] == "voter")
     print(f"{voters} Stimmzettel, {G.number_of_nodes() - voters} Werke, "
           f"{G.number_of_edges()} Kanten → {out_path}", file=sys.stderr)

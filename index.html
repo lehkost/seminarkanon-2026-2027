@@ -201,7 +201,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
     <a href="#werke" data-view="werke">Werke</a>
     <a href="#autorinnen" data-view="autorinnen">Autor*innen</a>
     <a href="#stimmzettel" data-view="stimmzettel">Stimmzettel</a>
-    <a href="#downloads" data-view="downloads">Downloads</a>
+    <a href="#downloads" data-view="downloads">Daten und Analysewerkzeuge</a>
   </nav>
 
   <main id="main"><p class="explain">Daten werden geladen …</p></main>
@@ -403,7 +403,6 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
   function viewDownloads() {
     const voters = D.data.ballots.length, works = D.works.agg.length, edges = D.entries.length;
     return `<div class="dl">
-        <h2>Daten und Analysewerkzeuge</h2>
         <div class="dl-item">
           <span class="name">seminarkanon.json</span>
           <span class="desc">Alle ${voters} Stimmzettel mit Rängen, pseudonymisierten Namen und Wikidata-IDs für Werke und Autor*innen. Grundlage aller Ranglisten auf dieser Seite.</span>
@@ -433,6 +432,12 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
 
   function render() {
     document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.view === state.view ? 'page' : 'false'));
+    // Auf schmalen Bildschirmen den aktiven Reiter in der seitlich scrollbaren Leiste sichtbar machen
+    const tabs = document.querySelector('nav.tabs'), active = tabs.querySelector('a[aria-current="page"]');
+    if (active) {
+      const t = tabs.getBoundingClientRect(), r = active.getBoundingClientRect();
+      if (r.right > t.right || r.left < t.left) tabs.scrollLeft += r.left - t.left - 8;
+    }
     if (!D) return;
     main.innerHTML = state.view === 'autorinnen' ? viewAuthors()
       : state.view === 'stimmzettel' ? viewBallots()
@@ -496,7 +501,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule);
       D = prepare(data);
       const nAuthors = D.authors.length;
       document.getElementById('n-ballots').textContent = data.ballots.length;
-      document.getElementById('data-date').textContent = new Date(data.meta.created).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('data-date').textContent = new Date(data.meta.modified || data.meta.created).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
       const unc = data.ballots.reduce((s, b) => s + b.overflow.length, 0);
       document.getElementById('stats').innerHTML = [
         [data.ballots.length, 'Stimmzettel'],
